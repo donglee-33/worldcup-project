@@ -1,0 +1,41 @@
+<div class="admin-title">
+    <h2><%= locals.title %></h2>
+    <a href="/" class="button" style="background-color: #6c757d;">뒤로가기</a>
+</div>
+
+<form action="/add" method="POST" style="margin-top: 20px;">
+    <label for="groupName">조 선택</label>
+    <select name="groupName" id="groupName">
+        <option value="A">A조</option>
+        <option value="B">B조</option>
+        <option value="C">C조</option>
+        <option value="D">D조</option>
+        <option value="E">E조</option>
+        <option value="F">F조</option>
+        <option value="G">G조</option>
+        <option value="H">H조</option>
+    </select>
+
+    <label for="matchDate">경기 날짜</label>
+    <input type="date" id="matchDate" name="matchDate">
+
+    <label for="homeTeam">홈 팀 국가명</label>
+    <input type="text" id="homeTeam" name="homeTeam" placeholder="예: 대한민국" required>
+
+    <label for="homeScore">홈 팀 점수</label>
+    <input type="number" id="homeScore" name="homeScore" min="0" required>
+
+    <label for="awayTeam">원정 팀 국가명</label>
+    <input type="text" id="awayTeam" name="awayTeam" placeholder="예: 브라질" required>
+
+    <label for="awayScore">원정 팀 점수</label>
+    <input type="number" id="awayScore" name="awayScore" min="0" required>
+
+    <label for="stadium">경기장</label>
+    <input type="text" id="stadium" name="stadium" placeholder="예: Seoul World Cup Stadium">
+
+    <label for="memo">경기 메모</label>
+    <textarea id="memo" name="memo" placeholder="예: 후반 추가시간 결승골"></textarea>
+
+    <button type="submit" class="button" style="width: 100%; margin-top: 16px;">결과 저장하기</button>
+</form>

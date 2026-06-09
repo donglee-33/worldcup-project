@@ -1,0 +1,17 @@
+{
+  "name": "my-worldcup-project",
+  "version": "1.0.0",
+  "description": "월드컵 매치 통계 관리 시스템",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-ejs-layouts": "^2.5.1",
+    "method-override": "^3.0.0",
+    "mongoose": "^8.4.1"
+  }
+}

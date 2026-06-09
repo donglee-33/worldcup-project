@@ -1,0 +1,43 @@
+<div class="admin-title">
+    <h2><%= locals.title %></h2>
+    <a href="/add" class="button">+ 새 경기 결과 등록</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>조</th>
+            <th>홈 팀</th>
+            <th>스코어</th>
+            <th>원정 팀</th>
+            <th>경기장</th>
+            <th>경기 날짜</th>
+            <th>관리</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% data.forEach(item => { %>
+            <tr>
+                <td><%= item.groupName %>조</td>
+                <td><strong><%= item.homeTeam %></strong></td>
+                <td><%= item.homeScore %> : <%= item.awayScore %></td>
+                <td><strong><%= item.awayTeam %></strong></td>
+                <td><%= item.stadium || '-' %></td>
+                <td><%= new Date(item.matchDate).toLocaleDateString('ko-KR') %></td>
+                <td>
+                    <div class="btn-group">
+                        <a href="/edit/<%= item._id %>" class="button" style="background-color: #007bff;">편집</a>
+                        <form action="/delete/<%= item._id %>?_method=DELETE" method="POST" style="display:inline;" onsubmit="return confirm('정말 삭제하시겠습니까?');">
+                            <button type="submit" class="button" style="background-color: #dc3545;">삭제</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        <% }) %>
+        <% if (data.length === 0) { %>
+            <tr>
+                <td colspan="7" style="text-align: center; color: #999;">등록된 경기 결과가 없습니다.</td>
+            </tr>
+        <% } %>
+    </tbody>
+</table>
